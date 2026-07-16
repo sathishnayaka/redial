@@ -19,7 +19,7 @@ export function ScoreCard({ result }: { result: ScoreResult }) {
     <div className="flex w-full flex-col overflow-hidden rounded-3xl border bg-card pb-6">
       <div className="relative aspect-[500/364] w-full overflow-hidden">
         <WeatherScene level={result.level} className="absolute inset-0 h-full w-full" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <div className="absolute inset-x-0 top-[12%] flex flex-col items-center text-center">
           <span className="text-6xl font-bold leading-none tracking-tight text-white tabular-nums">
             {result.score}
           </span>
