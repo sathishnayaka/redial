@@ -12,6 +12,8 @@ import {
   type CampaignSettings,
 } from "@/lib/scoring";
 
+const DUMMY_API_URL = "https://jsonplaceholder.typicode.com/posts";
+
 export default function Home() {
   const [settings, setSettings] = useState<CampaignSettings>(OPTIMAL_SETTINGS);
   const [submitting, setSubmitting] = useState(false);
@@ -27,7 +29,7 @@ export default function Home() {
     console.log("Submitting campaign:", payload);
     setSubmitting(true);
     try {
-      const res = await fetch("/api/submit", {
+      const res = await fetch(DUMMY_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -73,11 +75,7 @@ export default function Home() {
       </div>
 
       <footer className="mt-auto flex flex-col items-end justify-center gap-6 border-t border-border bg-white px-10 py-6">
-        <Button
-          onClick={handleSubmit}
-          disabled={submitting}
-          className="h-10 px-8"
-        >
+        <Button onClick={handleSubmit} disabled={submitting}>
           {submitting ? "Submitting…" : "Submit"}
         </Button>
       </footer>
